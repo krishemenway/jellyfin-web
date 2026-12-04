@@ -14,6 +14,7 @@ import { FilterByTagCount, FilterByTagCountData } from "ItemList/ItemFilterTypes
 import { FilterByMissingField, FilterByMissingFieldData } from "ItemList/ItemFilterTypes/FilterByMissingField";
 import { FilterByDuration, FilterByDurationData } from "ItemList/ItemFilterTypes/FilterByDuration";
 import { FilterByPlayCount, FilterByPlayCountData } from "ItemList/ItemFilterTypes/FilterByPlayCount";
+import { FilterByArtist, FilterByArtistData } from "ItemList/ItemFilterTypes/FilterByArtist";
 
 export type ItemFilterData = 
 	FilterByTypeData
@@ -29,7 +30,8 @@ export type ItemFilterData =
 	| FilterByTagCountData
 	| FilterByMissingFieldData
 	| FilterByDurationData
-	| FilterByPlayCountData;
+	| FilterByPlayCountData
+	| FilterByArtistData;
 
 export class ItemFilterTypeStore {
 	public FindOrThrow(filterType: string): ItemFilterType {
@@ -57,6 +59,7 @@ export class ItemFilterTypeStore {
 		FilterByMissingField,
 		FilterByDuration,
 		FilterByPlayCount,
+		FilterByArtist,
 	].toRecord((t) => t.FilterType);
 	
 	static get Instance(): ItemFilterTypeStore {

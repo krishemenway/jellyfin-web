@@ -16,6 +16,7 @@ import { SortByPlayCount } from "ItemList/ItemSortTypes/SortByPlayCount";
 import { SortByRandom } from "ItemList/ItemSortTypes/SortByRandom";
 import { SortByArtist } from "ItemList/ItemSortTypes/SortByArtist";
 import { SortByAlbumArtist } from "ItemList/ItemSortTypes/SortByAlbumArtist";
+import { FilterByArtist } from "ItemList/ItemFilterTypes/FilterByArtist";
 
 export const MusicAlbumService: BaseItemKindService = {
 	kind: "MusicAlbum",
@@ -37,6 +38,7 @@ export const MusicAlbumService: BaseItemKindService = {
 	],
 	filterOptions: [
 		FilterByName,
+		FilterByArtist,
 		FilterByIsFavorite,
 		FilterByHasPlayed,
 		FilterByProductionYear,

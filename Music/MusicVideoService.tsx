@@ -28,6 +28,7 @@ import { SortByArtist } from "ItemList/ItemSortTypes/SortByArtist";
 import { CollectionTypeService } from "Collections/CollectionTypeService";
 import { ItemGroupByTypeStore } from "ItemList/ItemGroupByTypeStore";
 import { FilterByPlayCount } from "ItemList/ItemFilterTypes/FilterByPlayCount";
+import { FilterByArtist } from "ItemList/ItemFilterTypes/FilterByArtist";
 
 export const MusicVideoService: BaseItemKindService = {
 	kind: "MusicVideo",
@@ -36,6 +37,7 @@ export const MusicVideoService: BaseItemKindService = {
 	playerSecondaryHeadline: (item) => [item.Album, item.ProductionYear?.toString()].coalesce("", Nullable.StringHasValue) + Nullable.StringValue(item.Artists?.join(", "), "", (artists) => " - " + artists),
 	filterOptions: [
 		FilterByName,
+		FilterByArtist,
 		FilterByHasPlayed,
 		FilterByContinueWatching,
 		FilterByGenre,
