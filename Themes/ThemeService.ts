@@ -14,6 +14,10 @@ export class ThemeService {
 		this.CurrentTheme = new Computed(() => this.ThemeField.Current.Value);
 	}
 
+	public FindThemeOrDefault(theme: string|null|undefined): Theme {
+		return this.AllThemes.single((t) => t.Name === theme);
+	}
+
 	public ApplyThemeToCssVariables(theme: Theme): void {
 		const root = window.document.querySelector(":root") as HTMLElement;
 

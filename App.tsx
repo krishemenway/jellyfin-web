@@ -24,7 +24,8 @@ import { Person } from "People/Person";
 
 import { PlaylistView } from "Playlists/PlaylistView";
 
-import { Settings } from "Users/Settings";
+import { ManageDisplay } from "Users/ManageDisplay";
+import { ChangePassword } from "Users/ChangePassword";
 import { RequireServerAndUser } from "Users/RequireServerAndUser";
 
 import { AudioBook } from "Books/AudioBook";
@@ -95,7 +96,8 @@ const App: React.FC<{ basePath: string }> = (props) => {
 						{ path: "/ManageUser/:userId", element: <ManageUser />},
 
 						{ path: "/Library/:libraryId", element: <ManageLibrary /> },
-						{ path: "/Settings", element: <Settings /> },
+						{ path: "/ChangePassword", element: <ChangePassword /> },
+						{ path: "/ManageDisplay", element: <ManageDisplay /> },
 
 						{ path: "/Person/:personId", element: <Person /> },
 

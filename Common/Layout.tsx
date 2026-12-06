@@ -37,6 +37,7 @@ export interface LayoutWithoutChildrenProps {
 
 	fontColor?: ThemeFontColors;
 	fontSizeREM?: number;
+	fontWeight?: Property.FontWeight;
 	lineHeight?: Property.LineHeight;
 	textAlign?: Property.TextAlign;
 	textOverflow?: Property.TextOverflow;
@@ -130,6 +131,7 @@ export function ApplyLayoutStyleProps(props?: Partial<StyleLayoutPropsWithRequir
 		overflowY: props?.overflowY,
 
 		color: ThemeService.Instance.ConvertFontColor(props?.fontColor),
+		fontWeight: props?.fontWeight,
 		fontSize: Nullable.Value(props?.fontSizeREM, undefined, (f) => f + "rem"),
 		lineHeight: props?.lineHeight,
 		textAlign: props?.textAlign,

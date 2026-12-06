@@ -28,6 +28,7 @@ import { ChangeServerButton } from "Servers/ChangeServerButton";
 import { QuickConnectService } from "Users/QuickConnect";
 import { LoadingErrorMessages } from "Common/LoadingErrorMessages";
 import { Settings, SettingsStore } from "Users/SettingsStore";
+import { ThemeService } from "Themes/ThemeService";
 
 interface PageWithNavigationProps {
 	icon: React.ReactNode|BaseItemKind;
@@ -41,13 +42,17 @@ export function PageWithNavigation({ icon, content, matchHeight }: PageWithNavig
 	React.useEffect(() => UserViewStore.Instance.LoadUserViewsWithAbort(userId), [userId]);
 	React.useEffect(() => ServerService.Instance.LoadServerInfoWithAbort(), [userId]);
 	React.useEffect(() => QuickConnectService.Instance.LoadQuickConnectEnabled(), [userId]);
-	React.useEffect(() => SettingsStore.Instance.LoadSettings("usersettings"), [userId]);
+	React.useEffect(() => SettingsStore.Instance.LoadSettings("usersettings", (s) => {
+		ThemeService.Instance.ThemeField.SetSaved(ThemeService.Instance.FindThemeOrDefault(s.Read("AppTheme")));
+	}), [userId]);
 
 	const reload = () => {
 		UserViewStore.Instance.LoadUserViewsWithAbort(userId);
 		ServerService.Instance.LoadServerInfoWithAbort();
 		QuickConnectService.Instance.LoadQuickConnectEnabled();
-		SettingsStore.Instance.LoadSettings("usersettings");
+		SettingsStore.Instance.LoadSettings("usersettings", (s) => {
+			ThemeService.Instance.ThemeField.SetSaved(ThemeService.Instance.FindThemeOrDefault(s.Read("AppTheme")));
+		});
 	};
 
 	return (
@@ -156,7 +161,7 @@ const OpenNavigationButton: React.FC<{ libraries: BaseItemDto[]; server: SystemI
 
 					<Layout direction="column">
 						<NavigationDivider />
-						<NavigationMenuItemHyperLink to="/Settings" icon={<SettingsIcon />} text={<TranslatedText textKey="Settings" />} />
+						<NavigationMenuItemHyperLink to="/ManageDisplay" icon={<SettingsIcon />} text={<TranslatedText textKey="Settings" />} />
 						{quickConnectEnabled && <AuthorizeQuickConnectButton onOpened={closeNavigation} />}
 						<ChangeServerButton transparent {...NavigationMenuLinkStyles} onOpened={closeNavigation} />
 						<NavigationMenuItemButton icon={<SignOutIcon />} text={<TranslatedText textKey="ButtonSignOut" />} onClick={() => { closeNavigation(); LoginService.Instance.SignOut(); }} />

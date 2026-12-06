@@ -38,6 +38,17 @@ export class Settings {
 		return Object.keys(this._fromServer.CustomPrefs ?? {});
 	}
 
+	public CreateSaveRequestWithChanges(keyValues: Record<string, string>): DisplayPreferencesDto {
+		return {
+			Id: this.Id,
+			...this._fromServer,
+			CustomPrefs: {
+				...this._fromServer.CustomPrefs,
+				...keyValues,
+			},
+		};
+	}
+
 	public CreateSaveRequestWithChangedKey<T>(key: string, value: T): DisplayPreferencesDto {
 		return {
 			Id: this.Id,
