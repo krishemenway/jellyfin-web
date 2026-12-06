@@ -242,6 +242,7 @@ const useStyles = createUseStyles({
 	anchoredModal: {
 		position: "absolute",
 		display: "none",
+		border: "1px solid transparent",
 
 		".is-open &": {
 			display: "block",

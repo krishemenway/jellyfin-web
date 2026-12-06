@@ -3,13 +3,13 @@ import { Theme } from "Themes/Theme";
 export const Light: Theme = {
 	Name: "Light",
 	FontFamily: "Segoe UI",
-	PageBackgroundColor: "#F8F8F8",
-	BackdropSuppressorColor: "rgba(50, 50, 50, .97)",
+	PageBackgroundColor: "#d5e9f2",
+	BackdropSuppressorColor: "rgba(255, 255, 255, .90)",
 
-	PanelBackgroundColor: "#E0E0E0",
+	PanelBackgroundColor: "#FFFFFF",
 	PanelBorderColor: "#C8C8C8",
 
-	AlternateBackgroundColor: "#D0D0D0",
+	AlternateBackgroundColor: "#FAFAFA",
 	AlternateBorderColor: "#C8C8C8",
 
 	FieldBackgroundColor: "rgba(100, 100, 100, 0.09)",
@@ -22,9 +22,9 @@ export const Light: Theme = {
 	TableOddRowBackgroundColor: "rgba(255, 255, 255, 0.05)",
 
 	Button: {
-		Idle: {     BackgroundColor: "rgba(10, 10, 10, 0.09)", TextColor: "rgba(0, 0, 0, 0.8)", BorderColor: "rgba(10, 10, 10, 0.05)" },
+		Idle: {     BackgroundColor: "rgba(10, 10, 10, 0.09)", TextColor: "rgba(0, 0, 0, 0.9)", BorderColor: "rgba(10, 10, 10, 0.05)" },
 		Disabled: { BackgroundColor: "rgba(10, 10, 10, 0.09)", TextColor: "rgba(0, 0, 0, 0.8)", BorderColor: "rgba(10, 10, 10, 0.05)" },
-		Hover: {    BackgroundColor: "rgba(10, 10, 10, 0.30)", TextColor: "rgba(0, 0, 0, 0.8)", BorderColor: "rgba(10, 10, 10, 0.05)" },
+		Hover: {    BackgroundColor: "rgba(10, 10, 10, 0.15)", TextColor: "rgba(0, 0, 0, 0.8)", BorderColor: "rgba(10, 10, 10, 0.05)" },
 	},
 
 	ButtonSelected: {
