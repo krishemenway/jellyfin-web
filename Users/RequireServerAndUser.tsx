@@ -1,4 +1,5 @@
 import * as React from "react";
+import { AxiosError } from "axios";
 import { useObservable } from "@residualeffect/rereactor";
 import { Login } from "Users/Login";
 import { ServerService } from "Servers/ServerService";
@@ -23,3 +24,11 @@ export const RequireServerAndUser: React.FC<{ children: React.ReactNode }> = (pr
 
 	return <Layout direction="column" height="100%" alignItems="center" justifyContent="center"><ConnectToServer minWidth="20em" maxWidth="28em" open={true} onClosed={() => { }} /></Layout>;
 };
+
+export function SignOutOnUnauthorized<T>(error: AxiosError): T {
+	if (error.status === 401) {
+		LoginService.Instance.SignOut();
+	}
+
+	throw error;
+}

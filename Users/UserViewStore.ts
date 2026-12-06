@@ -1,7 +1,9 @@
-import { BaseItemDto } from "@jellyfin/sdk/lib/generated-client/models";
+import { AxiosResponse } from "axios";
+import { BaseItemDto, BaseItemDtoQueryResult } from "@jellyfin/sdk/lib/generated-client/models";
 import { Receiver } from "Common/Receiver";
 import { ServerService } from "Servers/ServerService";
 import { getUserViewsApi } from "@jellyfin/sdk/lib/utils/api";
+import { SignOutOnUnauthorized } from "Users/RequireServerAndUser";
 
 export class UserViewStore {
 	constructor() {
@@ -15,7 +17,9 @@ export class UserViewStore {
 			return () => { };
 		}
 
-		userViewsForUser.Start((abort) => getUserViewsApi(ServerService.Instance.CurrentApi).getUserViews({ userId: userId }, { signal: abort.signal }).then((value) => value.data.Items ?? []));
+		userViewsForUser.Start((abort) => getUserViewsApi(ServerService.Instance.CurrentApi).getUserViews({ userId: userId }, { signal: abort.signal })
+			.catch(r => SignOutOnUnauthorized<AxiosResponse<BaseItemDtoQueryResult>>(r))
+			.then((value) => value.data.Items ?? []));
 		return () => userViewsForUser.ResetIfLoading();
 	}
 
