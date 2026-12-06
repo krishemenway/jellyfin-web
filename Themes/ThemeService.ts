@@ -15,7 +15,7 @@ export class ThemeService {
 	}
 
 	public FindThemeOrDefault(theme: string|null|undefined): Theme {
-		return this.AllThemes.single((t) => t.Name === theme);
+		return this.AllThemes.first((t) => t.Name === theme) ?? this.AllThemes[0];
 	}
 
 	public ApplyThemeToCssVariables(theme: Theme): void {
