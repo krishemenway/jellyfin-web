@@ -13,6 +13,7 @@ import { FilterByIsFavorite } from "ItemList/ItemFilterTypes/FilterByIsFavorite"
 import { FilterByProductionYear } from "ItemList/ItemFilterTypes/FilterByProductionYear";
 import { FilterByStudio } from "ItemList/ItemFilterTypes/FilterByStudio";
 import { FilterByTag } from "ItemList/ItemFilterTypes/FilterByTag";
+import { FilterByType } from "ItemList/ItemFilterTypes/FilterByType";
 import { SortByName } from "ItemList/ItemSortTypes/SortByName";
 import { SortByCommunityRating } from "ItemList/ItemSortTypes/SortByCommunityRating";
 import { SortByOfficialRating } from "ItemList/ItemSortTypes/SortByOfficialRating";
@@ -36,6 +37,7 @@ export const BookService: BaseItemKindService = {
 		FilterByStudio,
 		FilterByTag,
 		FilterByGenre,
+		FilterByType,
 	],
 	sortOptions: [
 		SortByName,
