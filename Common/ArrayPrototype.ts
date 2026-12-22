@@ -14,6 +14,7 @@ declare global {
 		min(valueSelector: (t: T) => string|number|null|undefined): T|null;
 		coalesce<TIn, TOut>(lastResort: TOut, hasValueFunc?: (value: TIn) => boolean): TOut;
 		sortBy(sortFuncs: Array<SortFunc<T>>|undefined): Array<T>;
+		defaultWhenEmpty<T>(defaultValue: Array<T>): Array<T>;
 	}
 
 	interface Array<T> {
@@ -24,13 +25,14 @@ declare global {
 		distinct<TKey extends string|number|symbol>(getKeyFunc?: (item: T) => TKey): Array<T>;
 		selectMany<T2 = T>(select: (t: T) => T2[]): T2[];
 		groupBy<TKey extends string|number|symbol, TValue = T>(keyFunc: (arrayValue: TValue) => TKey|Array<TKey>): Record<TKey, TValue[]>;
-		toRecord<TKey extends string|number|symbol = string>(getKey: (value: T) => TKey): Record<TKey, T>;
+		toRecord<TKey extends string|number|symbol = string, TValue = T>(getKey: (value: T) => TKey, getValue?: (value: T) => TValue): Record<TKey, TValue>;
 		first(matchFunc?: (t: T) => boolean): T|undefined;
 		single(matchFunc?: (t: T) => boolean): T;
 		max(valueSelector: (t: T) => string|number|null|undefined): T|null;
 		min(valueSelector: (t: T) => string|number|null|undefined): T|null;
 		coalesce<TIn = T, TOut = T>(lastResort: TOut, hasValueFunc?: (value: TIn) => boolean): TOut;
 		sortBy(sortFuncs: Array<SortFunc<T>>|undefined): Array<T>;
+		defaultWhenEmpty<T>(defaultValue: Array<T>): Array<T>;
 	}
 }
 
@@ -89,9 +91,11 @@ Array.prototype.toggleItem = function toggleItem<T>(item: T): T[] {
 	}
 }
 
-Array.prototype.toRecord = function toRecord<T, TKey extends string|number|symbol = string>(getKey: (value: T) => TKey): Record<TKey, T> {
+Array.prototype.toRecord = function toRecord<T, TKey extends string|number|symbol = string, TValue = T>(getKey: (value: T) => TKey, getValue?: (value: T) => TValue): Record<TKey, TValue> {
 	const array = this as T[];
-	return array.reduce((all, current) => { all[getKey(current)] = current; return all; }, {} as Record<TKey, T>);
+	const valueFunc = getValue ?? ((v) => v as unknown as TValue);
+
+	return array.reduce((all, current) => { all[getKey(current)] = valueFunc(current); return all; }, {} as Record<TKey, TValue>);
 }
 
 Array.prototype.first = function first<T>(matchFunc?: (t: T) => boolean): T|undefined {
@@ -190,6 +194,16 @@ Array.prototype.sortBy = function sortBy<T>(sortFuncs: Array<SortFunc<T>>|undefi
 	}
 
 	return array.sort(SortByObjectsFunc(sortFuncs));
+}
+
+Array.prototype.defaultWhenEmpty = function defaultWhenEmpty<T>(defaultValue: Array<T>): Array<T> {
+	const array = this as T[];
+
+	if (array.length === 0) {
+		return defaultValue;
+	}
+
+	return array;
 }
 
 export const LoadArrayPrototype = true; // App needs something to reference to be included, it doesn't matter what this is

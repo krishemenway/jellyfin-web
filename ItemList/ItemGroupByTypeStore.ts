@@ -5,6 +5,8 @@ import { GroupByStudio } from "ItemList/ItemGroupByTypes/GroupByStudio";
 import { GroupByPremiereYear } from "ItemList/ItemGroupByTypes/GroupByPremiereYear";
 import { GroupByPremiereDecade } from "ItemList/ItemGroupByTypes/GroupByPremiereDecade";
 import { GroupByAlbumArtist, GroupByArtist } from "ItemList/ItemGroupByTypes/GroupByArtist";
+import { GroupByActor } from "ItemList/ItemGroupByTypes/GroupByActor";
+import { GroupByAuthor } from "ItemList/ItemGroupByTypes/GroupByAuthor";
 import { BaseItemDto } from "@jellyfin/sdk/lib/generated-client";
 import { ReverseSort, SortByNumber, SortByString, SortFunc } from "Common/ArrayPrototype";
 import { RandomStore } from "Common/RandomStore";
@@ -50,6 +52,8 @@ export class ItemGroupByTypeStore {
 		GroupByPremiereDecade,
 		GroupByArtist,
 		GroupByAlbumArtist,
+		GroupByActor,
+		GroupByAuthor,
 	];
 
 	public AllSortTypes: string[] = [

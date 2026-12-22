@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useObservable } from "@residualeffect/rereactor";
 import { PageWithNavigation, PageIsLoading } from "PageWithNavigation";
 import { useParams } from "react-router-dom";
 import { ItemService } from "Items/ItemsService";
@@ -28,7 +29,6 @@ import { PlayVideoAction } from "MenuActions/PlayVideoAction";
 import { ItemEditorService, useEditableItem } from "Items/ItemEditorService";
 import { Button } from "Common/Button";
 import { SaveIcon } from "CommonIcons/SaveIcon";
-import { useObservable } from "@residualeffect/rereactor";
 import { RevertIcon } from "CommonIcons/RevertIcon";
 import { ChangeImageButton } from "Items/ChangeImageButton";
 import { ItemSortName } from "Items/ItemSortName";
