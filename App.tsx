@@ -112,6 +112,7 @@ const App: React.FC<{ basePath: string }> = (props) => {
 
 						{ path: "/Book/:bookId", element: <Book /> },
 						{ path: "/AudioBook/:audioBookId", element: <AudioBook /> },
+						{ path: "/Books/:libraryId/:viewOptionsKey", element: <ItemListView itemKind="Book" paramName="libraryId" /> },
 						{ path: "/Books/:libraryId", element: <ItemListView itemKind="Book" paramName="libraryId" /> },
 
 						{ path: "/Shows/:libraryId/:viewOptionsKey", element: <ItemListView itemKind="Series" paramName="libraryId" /> },
